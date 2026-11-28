@@ -3,7 +3,7 @@ button,
 input:is([type="button"], [type="submit"], [type="reset"]) {
   --internal-bg: var(--primary);
   --internal-fg: var(--on-primary);
-  --internal-hover: color-mix(in oklch, var(--primary), var(--neutral-100) 15%);
+  --internal-hover: color-mix(in oklab, var(--primary), var(--neutral-100) 15%);
   --internal-padding: calc(0.5rem + var(--border-width)) 1rem;
 
   align-items: center;

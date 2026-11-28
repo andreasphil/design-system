@@ -72,11 +72,11 @@
   --neutral-950: oklch(from var(--primary) 15% 0.005 h);
 
   --on-primary: var(--white);
-  --primary-50: color-mix(in oklch, var(--c-bg), var(--primary) 9%);
-  --primary-100: color-mix(in oklch, var(--c-bg), var(--primary) 18%);
-  --primary-200: color-mix(in oklch, var(--c-bg), var(--primary) 40%);
-  --primary-300: color-mix(in oklch, var(--c-bg), var(--primary) 60%);
-  --primary-400: color-mix(in oklch, var(--c-bg), var(--primary) 70%);
+  --primary-50: color-mix(in oklab, var(--c-bg), var(--primary) 9%);
+  --primary-100: color-mix(in oklab, var(--c-bg), var(--primary) 18%);
+  --primary-200: color-mix(in oklab, var(--c-bg), var(--primary) 40%);
+  --primary-300: color-mix(in oklab, var(--c-bg), var(--primary) 60%);
+  --primary-400: color-mix(in oklab, var(--c-bg), var(--primary) 70%);
   --primary-500: var(--primary);
 
   /* Contextual colors */
