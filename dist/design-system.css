@@ -180,6 +180,11 @@ kbd {
   color: var(--c-bg);
 }
 
+mark {
+  color: var(--black);
+  background: gold;
+}
+
 small {
   font-size: var(--font-size-small);
 }
@@ -287,11 +292,11 @@ a {
   --neutral-900: oklch(from var(--primary) 17% .012 h);
   --neutral-950: oklch(from var(--primary) 15% .005 h);
   --on-primary: var(--white);
-  --primary-50: color-mix(in oklch, var(--c-bg), var(--primary) 9%);
-  --primary-100: color-mix(in oklch, var(--c-bg), var(--primary) 18%);
-  --primary-200: color-mix(in oklch, var(--c-bg), var(--primary) 40%);
-  --primary-300: color-mix(in oklch, var(--c-bg), var(--primary) 60%);
-  --primary-400: color-mix(in oklch, var(--c-bg), var(--primary) 70%);
+  --primary-50: color-mix(in oklab, var(--c-bg), var(--primary) 9%);
+  --primary-100: color-mix(in oklab, var(--c-bg), var(--primary) 18%);
+  --primary-200: color-mix(in oklab, var(--c-bg), var(--primary) 40%);
+  --primary-300: color-mix(in oklab, var(--c-bg), var(--primary) 60%);
+  --primary-400: color-mix(in oklab, var(--c-bg), var(--primary) 70%);
   --primary-500: var(--primary);
   --color-scheme: light dark;
   --c-border: light-dark(var(--neutral-200), var(--neutral-700));
@@ -335,7 +340,7 @@ article {
 button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"]) {
   --internal-bg: var(--primary);
   --internal-fg: var(--on-primary);
-  --internal-hover: color-mix(in oklch, var(--primary), var(--neutral-100) 15%);
+  --internal-hover: color-mix(in oklab, var(--primary), var(--neutral-100) 15%);
   --internal-padding: calc(.5rem + var(--border-width)) 1rem;
   background-color: var(--internal-bg);
   border-radius: var(--border-radius);
@@ -823,42 +828,33 @@ nav {
   padding: 0;
   display: flex;
 
-  & a, & li > span, & strong:first-child {
-    align-items: center;
-    gap: .75ch;
-    display: flex;
-  }
-
-  & strong:first-child {
-    gap: .75rem;
-  }
-
-  & ul, & section {
-    margin: 0 calc(-1 * var(--internal-space-x));
+  & > ul, & > section {
     flex-flow: column wrap;
     gap: .25rem;
+    margin: 0;
     padding: 0;
     list-style-type: none;
     display: flex;
   }
 
-  & li {
-    flex: none;
-
-    &:not(:has(a, hr, button)) {
+  & > ul > li, & > section > * {
+    &:not(:has( > a,  > button,  > form > button,  > [role="button"],  > hr)) {
       padding: var(--internal-space);
     }
 
-    & hr:only-child {
-      margin: var(--internal-space);
+    &:is(strong) {
+      align-items: center;
+      gap: .75rem;
+      display: flex;
     }
 
-    & button, & [role="button"] {
-      --internal-padding: var(--internal-space);
-      flex: none;
+    & > a, & > span {
+      align-items: center;
+      gap: .75ch;
+      display: flex;
     }
 
-    & a {
+    & > a {
       border-radius: var(--border-radius);
       font-weight: var(--font-weight-medium);
       padding: var(--internal-space);
@@ -873,49 +869,47 @@ nav {
         background: var(--c-surface-variant-bg);
       }
     }
-  }
 
-  & section > * {
-    padding: var(--internal-space);
+    & > button, & > form > button, & > [role="button"] {
+      --internal-padding: var(--internal-space);
+      flex: none;
+    }
+
+    & > hr {
+      margin: var(--internal-space);
+    }
   }
 
   header > & {
+    margin-block: var(--outer-spacing-y);
     white-space: nowrap;
     flex-flow: wrap;
     justify-content: space-between;
     align-items: center;
 
-    & ul, & section {
+    & > ul, & > section {
       flex-direction: row;
       align-items: center;
     }
 
-    & li hr:only-child {
+    & > ul > li > hr {
       border-top-width: 0;
       border-left-width: var(--border-width-large);
       height: 1.5em;
       margin: 0 var(--internal-space-y);
     }
 
-    &[align-left] {
-      justify-content: flex-start;
-    }
-
     &[fixed] {
       height: var(--internal-nav-height);
       padding: 0 max(var(--body-padding-x), 1rem);
       flex-wrap: nowrap;
-      margin-inline: auto;
+      margin: 0 auto;
       overflow: auto;
 
-      & ul, & section {
+      & > ul, & > section {
         flex-wrap: nowrap;
         margin: 0;
       }
-    }
-
-    &:not([fixed]) {
-      margin-block: var(--outer-spacing-y);
     }
   }
 
