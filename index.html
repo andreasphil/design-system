@@ -141,7 +141,7 @@
 
         <div class="example" data-title="Grouped headings">
           <hgroup>
-            <p class="font-size-small color-primary caps font-weight-medium">Above headline</p>
+            <p class="caps-h">Above headline</p>
             <h1>Headline group</h1>
             <p>
               This text is grouped with the headline. Lorem ipsum dolor sit amet consectetur,
@@ -354,16 +354,20 @@
           </article>
         </div>
 
-        <div class="example" data-title="Stacked navigation" style="padding-inline: 1.5rem">
+        <div class="example" data-title="Stacked navigation">
           <nav>
-            <strong>Title</strong>
+            <section>
+              <strong>Title</strong>
+            </section>
             <ul>
-              <li><a href="#" aria-current="page">Active link</a></li>
-              <li><a href="#">Link</a></li>
+              <li><a href="#">First</a></li>
+              <li><a href="#" aria-current="page">Second</a></li>
+              <li><a href="#">Third</a></li>
+              <li><button variant="muted">Button</button></li>
               <li><hr /></li>
-              <li class="caps font-size-small color-primary font-weight-medium">Heading</li>
-              <li><a href="#">Another link</a></li>
+              <li class="caps-h">Heading in nav section</li>
               <li><span>Text only</span></li>
+              <li><a href="#">Fourth</a></li>
               <li>
                 <a href="#">
                   <svg
@@ -377,18 +381,34 @@
                   >
                     <circle cx="12" cy="12" r="10" />
                   </svg>
-                  With icon
+                  Fifth
                 </a>
               </li>
             </ul>
-            <a href="#">Standalone link</a>
+
+            <section>
+              <span class="caps-h">Non-list section</span>
+              <div>
+                <div fallback-for="empty">
+                  <p>🤔</p>
+                  <p>This section has no content.</p>
+                </div>
+              </div>
+            </section>
+
+            <ul>
+              <li class="caps-h">Another list</li>
+              <li><a href="#">Sixth</a></li>
+            </ul>
           </nav>
         </div>
 
         <div class="example" data-title="Horizontal navigation">
           <header>
             <nav>
-              <strong>Title</strong>
+              <section>
+                <strong>Title</strong>
+              </section>
               <ul>
                 <li><a href="#" aria-current="true">Active link</a></li>
                 <li><a href="#">Link</a></li>
@@ -611,10 +631,8 @@
           <span class="font-weight-normal">font-weight-normal</span>
           <span class="font-weight-medium">font-weight-medium</span>
           <span class="font-weight-bold">font-weight-bold</span>
-          <span class="caps">Caps normal</span>
-          <span class="caps font-weight-medium color-primary font-size-small">
-            caps small primary
-          </span>
+          <span class="caps-h">caps heading</span>
+          <span class="caps-h color-variant">caps heading variant</span>
         </div>
 
         <div class="example" data-title="Text alignment">
@@ -701,7 +719,7 @@
 
             <div style="padding: 1rem; padding-bottom: 4rem">
               <hgroup>
-                <p class="font-size-small color-primary caps font-weight-medium">Above headline</p>
+                <p class="caps-h">Above headline</p>
                 <h1>Headline group</h1>
                 <p>
                   This text is grouped with the headline. Lorem ipsum dolor sit amet consectetur,

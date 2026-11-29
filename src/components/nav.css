@@ -12,49 +12,37 @@ nav {
   gap: 1.25rem;
   padding: 0;
 
-  a,
-  li > span,
-  strong:first-child {
-    align-items: center;
-    display: flex;
-    gap: 0.75ch;
-  }
-
-  /* Strong as the first item = add some layout to support logo + text */
-  strong:first-child {
-    gap: 0.75rem;
-  }
-
-  /* Nav list - vertical by default */
-  ul,
-  section {
+  > ul,
+  > section {
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
     gap: 0.25rem;
     list-style-type: none;
-    margin: 0 calc(-1 * var(--internal-space-x));
+    margin: 0;
     padding: 0;
   }
 
-  li {
-    flex: none;
-
-    &:not(:has(a, hr, button)) {
+  > ul > li,
+  > section > * {
+    &:not(:has(> a, > button, > form > button, > [role="button"], > hr)) {
       padding: var(--internal-space);
     }
 
-    hr:only-child {
-      margin: var(--internal-space);
+    &:is(strong) {
+      align-items: center;
+      display: flex;
+      gap: 0.75rem;
     }
 
-    button,
-    [role="button"] {
-      --internal-padding: var(--internal-space);
-      flex: none;
+    > a,
+    > span {
+      align-items: center;
+      display: flex;
+      gap: 0.75ch;
     }
 
-    a {
+    > a {
       border-radius: var(--border-radius);
       font-weight: var(--font-weight-medium);
       padding: var(--internal-space);
@@ -71,53 +59,53 @@ nav {
         background: var(--c-surface-variant-bg);
       }
     }
+
+    > button,
+    > form > button,
+    > [role="button"] {
+      --internal-padding: var(--internal-space);
+      flex: none;
+    }
+
+    > hr {
+      margin: var(--internal-space);
+    }
   }
 
-  section > * {
-    padding: var(--internal-space);
-  }
-
-  /* In a header element: nav list is horizontal */
+  /* in header = horizontal */
   header > & {
     align-items: center;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
+    margin-block: var(--outer-spacing-y);
     white-space: nowrap;
 
-    ul,
-    section {
+    > ul,
+    > section {
       align-items: center;
       flex-direction: row;
     }
 
-    li hr:only-child {
+    > ul > li > hr {
       border-top-width: 0;
       border-left-width: var(--border-width-large);
       height: 1.5em;
       margin: 0 var(--internal-space-y);
     }
 
-    &[align-left] {
-      justify-content: flex-start;
-    }
-
     &[fixed] {
       flex-wrap: nowrap;
       height: var(--internal-nav-height);
-      margin-inline: auto;
+      margin: 0 auto;
       overflow: auto;
       padding: 0 max(var(--body-padding-x), 1rem);
 
-      ul,
-      section {
+      > ul,
+      > section {
         flex-wrap: nowrap;
         margin: 0;
       }
-    }
-
-    &:not([fixed]) {
-      margin-block: var(--outer-spacing-y);
     }
   }
 
@@ -131,7 +119,6 @@ nav {
     z-index: 10;
   }
 
-  /* Automatically increase body padding if it has a fixed nav */
   body:has(&[fixed]) {
     padding-top: calc(var(--body-padding-y) + var(--internal-nav-height));
   }
