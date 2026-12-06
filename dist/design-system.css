@@ -198,7 +198,7 @@ sup, sub {
 }
 
 a {
-  text-decoration-color: oklch(from currentColor l c h / 20%);
+  text-decoration-color: alpha(from currentColor / 20%);
   transition: var(--transition);
   text-decoration-thickness: 2px;
   transition-property: color, text-decoration-color;
@@ -376,26 +376,26 @@ button, [role="button"], input:is([type="button"], [type="submit"], [type="reset
     opacity: var(--disabled-opacity);
   }
 
-  &[variant="secondary"] {
+  &[data-variant="secondary"] {
     --internal-bg: light-dark(var(--primary-50), var(--primary-100));
     --internal-fg: var(--primary);
     --internal-hover: light-dark(var(--primary-100), var(--primary-200));
   }
 
-  &[variant="ghost"] {
+  &[data-variant="ghost"] {
     --internal-bg: transparent;
     --internal-fg: var(--primary);
     --internal-hover: light-dark(var(--primary-50), var(--primary-100));
   }
 
-  &[variant="inverted"] {
+  &[data-variant="inverted"] {
     --internal-bg: light-dark(var(--neutral-950), var(--neutral-50));
     --internal-fg: light-dark(var(--neutral-50), var(--neutral-950));
     --internal-hover: light-dark(var(--neutral-700), var(--neutral-200));
     outline-color: var(--internal-bg);
   }
 
-  &[variant="haptic"] {
+  &[data-variant="haptic"] {
     text-shadow: 0 1px 2px oklch(from var(--primary) calc(l - .075) c h);
     box-shadow: 0 1px 2px 0 light-dark(var(--primary-300), var(--primary-200)),
       0 4px 12px -4px light-dark(var(--primary-400), var(--primary-300)),
@@ -403,13 +403,13 @@ button, [role="button"], input:is([type="button"], [type="submit"], [type="reset
       inset 0 -2px 3px oklch(from var(--primary) calc(l - .066) c h);
   }
 
-  &[variant="muted"] {
+  &[data-variant="muted"] {
     --internal-bg: transparent;
     --internal-fg: var(--c-fg-variant);
     --internal-hover: var(--c-surface-variant-bg);
   }
 
-  &[size="small"] {
+  &[data-size="small"] {
     --internal-padding: .375rem .75rem;
   }
 }
@@ -562,7 +562,7 @@ dialog {
   inset: 0;
   container-type: inline-size;
 
-  &[small] {
+  &[data-size="small"] {
     --internal-max-w: 18rem;
   }
 
@@ -745,7 +745,7 @@ textarea {
   resize: vertical;
   display: block;
 
-  &[no-resize] {
+  &[data-no-resize] {
     resize: none;
   }
 }
@@ -892,6 +892,10 @@ nav {
       align-items: center;
     }
 
+    & > section:first-child > * {
+      padding-left: 0;
+    }
+
     & > ul > li > hr {
       border-top-width: 0;
       border-left-width: var(--border-width-large);
@@ -899,7 +903,7 @@ nav {
       margin: 0 var(--internal-space-y);
     }
 
-    &[fixed] {
+    &[data-fixed] {
       height: var(--internal-nav-height);
       padding: 0 max(var(--body-padding-x), 1rem);
       flex-wrap: nowrap;
@@ -913,7 +917,7 @@ nav {
     }
   }
 
-  header:has(&[fixed]) {
+  header:has(&[data-fixed]) {
     backdrop-filter: var(--glass-backdrop);
     background: var(--glass-bg);
     border-bottom: var(--border-width) solid var(--glass-border-surface);
@@ -923,7 +927,7 @@ nav {
     top: 0;
   }
 
-  body:has(&[fixed]) {
+  body:has(&[data-fixed]) {
     padding-top: calc(var(--body-padding-y) + var(--internal-nav-height));
   }
 }
@@ -1146,7 +1150,7 @@ ul[role="tablist"] {
   }
 }
 
-[fallback-for] {
+[data-fallback-for] {
   border-radius: var(--border-radius);
   border: var(--border-width-large) dashed transparent;
   flex-direction: column;
@@ -1165,24 +1169,24 @@ ul[role="tablist"] {
   }
 }
 
-[fallback-for="empty"] {
+[data-fallback-for="empty"] {
   border-color: var(--c-border);
   color: var(--c-fg-variant);
 }
 
-[fallback-for="error"] {
+[data-fallback-for="error"] {
   border-color: var(--c-border);
 }
 
-[has-fallback] > [fallback-for] {
+[data-has-fallback] > [data-fallback-for] {
   display: none;
 }
 
-[has-fallback=""] > :first-child:empty + [fallback-for="empty"], [has-fallback="empty"] > [fallback-for="empty"], [has-fallback="loading"] > [fallback-for="loading"], [has-fallback="error"] > [fallback-for="error"] {
+[data-has-fallback=""] > :first-child:empty + [data-fallback-for="empty"], [data-has-fallback="empty"] > [data-fallback-for="empty"], [data-has-fallback="loading"] > [data-fallback-for="loading"], [data-has-fallback="error"] > [data-fallback-for="error"] {
   display: flex;
 }
 
-[has-fallback] > :first-child:empty, :is([has-fallback="empty"], [has-fallback="loading"], [has-fallback="error"]) > :first-child {
+[data-has-fallback] > :first-child:empty, :is([data-has-fallback="empty"], [data-has-fallback="loading"], [data-has-fallback="error"]) > :first-child {
   display: none !important;
 }
 
