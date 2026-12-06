@@ -40,19 +40,19 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
     opacity: var(--disabled-opacity);
   }
 
-  &[variant="secondary"] {
+  &[data-variant="secondary"] {
     --internal-bg: light-dark(var(--primary-50), var(--primary-100));
     --internal-fg: var(--primary);
     --internal-hover: light-dark(var(--primary-100), var(--primary-200));
   }
 
-  &[variant="ghost"] {
+  &[data-variant="ghost"] {
     --internal-bg: transparent;
     --internal-fg: var(--primary);
     --internal-hover: light-dark(var(--primary-50), var(--primary-100));
   }
 
-  &[variant="inverted"] {
+  &[data-variant="inverted"] {
     --internal-bg: light-dark(var(--neutral-950), var(--neutral-50));
     --internal-fg: light-dark(var(--neutral-50), var(--neutral-950));
     --internal-hover: light-dark(var(--neutral-700), var(--neutral-200));
@@ -60,7 +60,7 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
     outline-color: var(--internal-bg);
   }
 
-  &[variant="haptic"] {
+  &[data-variant="haptic"] {
     text-shadow: 0 1px 2px oklch(from var(--primary) calc(l - 0.075) c h);
 
     box-shadow:
@@ -70,13 +70,13 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
       inset 0 -2px 3px oklch(from var(--primary) calc(l - 0.066) c h);
   }
 
-  &[variant="muted"] {
+  &[data-variant="muted"] {
     --internal-bg: transparent;
     --internal-fg: var(--c-fg-variant);
     --internal-hover: var(--c-surface-variant-bg);
   }
 
-  &[size="small"] {
+  &[data-size="small"] {
     --internal-padding: 0.375rem 0.75rem;
   }
 }

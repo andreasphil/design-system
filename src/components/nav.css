@@ -94,7 +94,7 @@ nav {
       margin: 0 var(--internal-space-y);
     }
 
-    &[fixed] {
+    &[data-fixed] {
       flex-wrap: nowrap;
       height: var(--internal-nav-height);
       margin: 0 auto;
@@ -109,7 +109,7 @@ nav {
     }
   }
 
-  header:has(&[fixed]) {
+  header:has(&[data-fixed]) {
     backdrop-filter: var(--glass-backdrop);
     background: var(--glass-bg);
     border-bottom: var(--border-width) solid var(--glass-border-surface);
@@ -119,7 +119,7 @@ nav {
     z-index: 10;
   }
 
-  body:has(&[fixed]) {
+  body:has(&[data-fixed]) {
     padding-top: calc(var(--body-padding-y) + var(--internal-nav-height));
   }
 }

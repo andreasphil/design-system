@@ -10,22 +10,30 @@
 
   <body>
     <svg style="display: none">
-      <symbol id="icon-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <symbol
+        id="icon-circle"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
         <circle cx="12" cy="12" r="10" />
       </symbol>
     </svg>
 
     <header>
-      <nav fixed>
-        <strong>
-          <img
-            src="./assets/icon-192.png"
-            class="logo rounded-squircle shadow-high"
-            width="36"
-            height="36"
-            alt=""
-          />Design System
-        </strong>
+      <nav data-fixed>
+        <section>
+          <strong>
+            <img
+              src="./assets/icon-192.png"
+              class="logo rounded-squircle shadow-high"
+              width="36"
+              height="36"
+              alt=""
+            />Design System
+          </strong>
+        </section>
 
         <ul>
           <li><a href="#getting-started">Getting started</a></li>
@@ -196,15 +204,15 @@
         <h2 id="components">Components</h2>
 
         <div class="example grid-auto" data-title="Buttons">
-          <button variant="haptic">Haptic</button>
+          <button data-variant="haptic">Haptic</button>
           <button>
             <svg width="24" height="24"><use href="#icon-circle" /></svg>
             Default
           </button>
-          <button variant="inverted">Inverted</button>
-          <button variant="secondary">Secondary</button>
-          <button variant="ghost">Ghost</button>
-          <button variant="muted">Muted</button>
+          <button data-variant="inverted">Inverted</button>
+          <button data-variant="secondary">Secondary</button>
+          <button data-variant="ghost">Ghost</button>
+          <button data-variant="muted">Muted</button>
           <a href="#" role="button">Link as Button</a>
           <button aria-busy="true">Loading ...</button>
           <button disabled>Disabled</button>
@@ -248,7 +256,7 @@
         <div class="example" data-title="Textarea">
           <label>
             A textarea
-            <textarea no-resize></textarea>
+            <textarea data-no-resize></textarea>
           </label>
         </div>
 
@@ -279,11 +287,21 @@
         </div>
 
         <div class="example" data-title="Dialog">
-          <button commandfor="demo-dialog" command="show-modal" variant="ghost" size="small">
+          <button
+            commandfor="demo-dialog"
+            command="show-modal"
+            data-variant="ghost"
+            data-size="small"
+          >
             Regular dialog
           </button>
 
-          <button commandfor="demo-dialog-small" command="show-modal" variant="ghost" size="small">
+          <button
+            commandfor="demo-dialog-small"
+            command="show-modal"
+            data-variant="ghost"
+            data-size="small"
+          >
             Small dialog
           </button>
 
@@ -297,19 +315,21 @@
             </p>
 
             <footer>
-              <button variant="secondary" command="close" commandfor="demo-dialog">Cancel</button>
+              <button data-variant="secondary" command="close" commandfor="demo-dialog">
+                Cancel
+              </button>
 
               <button autofocus command="close" commandfor="demo-dialog">Confirm</button>
             </footer>
           </dialog>
 
-          <dialog id="demo-dialog-small" small>
+          <dialog id="demo-dialog-small" data-size="small">
             <header>Small dialog</header>
 
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Id, sed!</p>
 
             <footer>
-              <button variant="secondary" command="close" commandfor="demo-dialog-small">
+              <button data-variant="secondary" command="close" commandfor="demo-dialog-small">
                 Cancel
               </button>
 
@@ -359,7 +379,7 @@
               <li><a href="#">First</a></li>
               <li><a href="#" aria-current="page">Second</a></li>
               <li><a href="#">Third</a></li>
-              <li><button variant="muted">Button</button></li>
+              <li><button data-variant="muted">Button</button></li>
               <li><hr /></li>
               <li class="caps-h">Heading in nav section</li>
               <li><span>Text only</span></li>
@@ -375,7 +395,7 @@
             <section>
               <span class="caps-h">Non-list section</span>
               <div>
-                <div fallback-for="empty">
+                <div data-fallback-for="empty">
                   <p>🤔</p>
                   <p>This section has no content.</p>
                 </div>
@@ -428,7 +448,7 @@
 
         <div class="example" data-title="Menu as popover">
           <div>
-            <button popovertarget="button-menu" style="anchor-name: --anchor-el" size="small">
+            <button popovertarget="button-menu" style="anchor-name: --anchor-el" data-size="small">
               Open menu
             </button>
             <menu
@@ -545,42 +565,42 @@
 
           <hr />
 
-          <div has-fallback>
+          <div data-has-fallback>
             <div>Content</div>
 
-            <div fallback-for="empty">
+            <div data-fallback-for="empty">
               <p><strong>Move along</strong></p>
               <p>Nothing to see here.</p>
             </div>
 
-            <div fallback-for="loading">
+            <div data-fallback-for="loading">
               <div aria-busy="true"></div>
               <p>Please wait...</p>
             </div>
 
-            <div fallback-for="error">
+            <div data-fallback-for="error">
               <p><strong>Something went wrong</strong></p>
               <p>Please try again later.</p>
-              <button variant="secondary">Retry now</button>
+              <button data-variant="secondary">Retry now</button>
             </div>
           </div>
         </div>
 
         <div class="example flex-col" data-title="Standalone fallback">
-          <div fallback-for="empty">
+          <div data-fallback-for="empty">
             <p><strong>Move along</strong></p>
             <p>Nothing to see here.</p>
           </div>
 
-          <div fallback-for="loading">
+          <div data-fallback-for="loading">
             <div aria-busy="true"></div>
             <p>Please wait...</p>
           </div>
 
-          <div fallback-for="error">
+          <div data-fallback-for="error">
             <p><strong>Something went wrong</strong></p>
             <p>Please try again later.</p>
-            <button variant="secondary">Retry now</button>
+            <button data-variant="secondary">Retry now</button>
           </div>
         </div>
 
@@ -688,9 +708,9 @@
               </p>
 
               <div class="grid-auto">
-                <button variant="haptic">Haptic</button>
-                <button variant="secondary">Secondary</button>
-                <button variant="ghost">Ghost</button>
+                <button data-variant="haptic">Haptic</button>
+                <button data-variant="secondary">Secondary</button>
+                <button data-variant="ghost">Ghost</button>
               </div>
 
               <img
@@ -983,9 +1003,9 @@
 
       const fallbackStateForm = document.forms.fallbackState;
 
-      const fallbackEl = document.querySelector("[has-fallback]");
+      const fallbackEl = document.querySelector("[data-has-fallback]");
 
-      const fallbackContentEl = document.querySelector("[has-fallback] > :first-child");
+      const fallbackContentEl = document.querySelector("[data-has-fallback] > :first-child");
 
       fallbackStateForm.addEventListener("change", (event) => {
         const { value } = event.target;
@@ -997,13 +1017,13 @@
         }
 
         if (value === "empty-manual") {
-          fallbackEl.setAttribute("has-fallback", "empty");
+          fallbackEl.setAttribute("data-has-fallback", "empty");
         } else if (value === "loading") {
-          fallbackEl.setAttribute("has-fallback", "loading");
+          fallbackEl.setAttribute("data-has-fallback", "loading");
         } else if (value === "error") {
-          fallbackEl.setAttribute("has-fallback", "error");
+          fallbackEl.setAttribute("data-has-fallback", "error");
         } else {
-          fallbackEl.setAttribute("has-fallback", "");
+          fallbackEl.setAttribute("data-has-fallback", "");
         }
       });
     </script>

@@ -17,7 +17,6 @@ article {
     margin-bottom: 0;
   }
 
-  /* Divider line takes full width of the element */
   > hr {
     margin: var(--internal-padding) calc(-1 * var(--internal-padding));
   }

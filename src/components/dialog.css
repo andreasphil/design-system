@@ -14,7 +14,7 @@ dialog {
   position: fixed;
   width: min(var(--internal-max-w), calc(100dvw - 2rem));
 
-  &[small] {
+  &[data-size="small"] {
     --internal-max-w: 18rem;
   }
 

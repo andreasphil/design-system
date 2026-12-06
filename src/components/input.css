@@ -76,7 +76,7 @@ textarea {
   display: block;
   resize: vertical;
 
-  &[no-resize] {
+  &[data-no-resize] {
     resize: none;
   }
 }
