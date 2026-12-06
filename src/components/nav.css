@@ -87,6 +87,10 @@ nav {
       flex-direction: row;
     }
 
+    > section:first-child > * {
+      padding-left: 0;
+    }
+
     > ul > li > hr {
       border-top-width: 0;
       border-left-width: var(--border-width-large);
