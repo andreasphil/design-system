@@ -231,7 +231,7 @@ sub {
 /* Links ----------------------------------------------- */
 
 a {
-  text-decoration-color: oklch(from currentColor l c h / 20%);
+  text-decoration-color: alpha(from currentColor / 20%);
   text-decoration-thickness: 2px;
   transition: var(--transition);
   transition-property: color, text-decoration-color;
