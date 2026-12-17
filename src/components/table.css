@@ -11,15 +11,33 @@ table {
     border-width: var(--border-width) 0;
     padding: 0.6125rem 0.75rem;
     text-align: left;
+    vertical-align: top;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
   }
 
   thead th {
-    border-bottom-width: var(--border-width-large);
+    border-top-width: 0;
+    border-bottom-color: var(--c-fg-variant);
     font-weight: var(--font-weight-medium);
   }
 
+  tr:last-child > :is(td, th) {
+    border-bottom-width: 0;
+  }
+
+  thead tr:last-child > th {
+    border-bottom-width: var(--border-width);
+  }
+
   tfoot :is(td, th) {
-    border-top-width: var(--border-width-large);
+    border-top-color: var(--c-fg-variant);
     font-weight: var(--font-weight-medium);
   }
 }
