@@ -3,6 +3,7 @@ button,
 input:is([type="button"], [type="submit"], [type="reset"]) {
   --internal-bg: var(--primary);
   --internal-fg: var(--on-primary);
+  --internal-border: transparent;
   --internal-hover: color-mix(in oklab, var(--primary), var(--neutral-100) 15%);
   --internal-padding: calc(0.5rem + var(--border-width)) 1rem;
 
@@ -10,6 +11,7 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
   background-color: var(--internal-bg);
   border-radius: var(--border-radius);
   border: none;
+  box-shadow: inset 0 0 0 var(--border-width) var(--internal-border);
   color: var(--internal-fg);
   display: inline-flex;
   font-weight: var(--font-weight-medium);
@@ -42,8 +44,16 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
 
   &[data-variant="secondary"] {
     --internal-bg: light-dark(var(--primary-50), var(--primary-100));
+    --internal-border: light-dark(var(--primary-100), var(--primary-200));
     --internal-fg: var(--primary);
     --internal-hover: light-dark(var(--primary-100), var(--primary-200));
+  }
+
+  &[data-variant="surface"] {
+    --internal-bg: var(--c-surface-variant-bg);
+    --internal-fg: var(--c-surface-variant-fg);
+    --internal-border: var(--c-border);
+    --internal-hover: light-dark(var(--neutral-50), var(--neutral-700));
   }
 
   &[data-variant="ghost"] {
@@ -52,22 +62,19 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
     --internal-hover: light-dark(var(--primary-50), var(--primary-100));
   }
 
-  &[data-variant="inverted"] {
-    --internal-bg: light-dark(var(--neutral-950), var(--neutral-50));
-    --internal-fg: light-dark(var(--neutral-50), var(--neutral-950));
-    --internal-hover: light-dark(var(--neutral-700), var(--neutral-200));
-
-    outline-color: var(--internal-bg);
-  }
-
   &[data-variant="haptic"] {
+    --internal-primary-700: light-dark(
+      oklch(from var(--primary) calc(l - 0.05) c h),
+      oklch(from var(--primary) calc(l - 0.22) c h)
+    );
+
     text-shadow: 0 1px 2px oklch(from var(--primary) calc(l - 0.075) c h);
 
     box-shadow:
       0 1px 2px 0 light-dark(var(--primary-300), var(--primary-200)),
       0 4px 12px -4px light-dark(var(--primary-400), var(--primary-300)),
       inset 0 2px 3px oklch(from var(--primary) calc(l + 0.075) c h),
-      inset 0 -2px 3px oklch(from var(--primary) calc(l - 0.066) c h);
+      inset 0 -2px 0 var(--internal-primary-700);
   }
 
   &[data-variant="muted"] {
