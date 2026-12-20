@@ -94,4 +94,13 @@
   --c-surface-fg: light-dark(var(--neutral-950), var(--neutral-50));
   --c-surface-variant-bg: light-dark(var(--neutral-100), var(--neutral-800));
   --c-surface-variant-fg: light-dark(var(--neutral-950), var(--neutral-50));
+
+  /* Glass */
+  --glass-backdrop: blur(16px) saturate(160%);
+  --glass-bg: alpha(from var(--c-surface-bg) / 70%);
+
+  --glass-border-surface: light-dark(
+    alpha(from var(--neutral-950) / 6%),
+    alpha(from var(--neutral-50) / 6%)
+  );
 }
