@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="ic"><path d="M16 0L16 0C21.601 0 24.401 0 26.54 1.09C28.421 2.049 29.951 3.579 30.91 5.46C32 7.599 32 10.399 32 16L32 16C32 21.601 32 24.401 30.91 26.54C29.951 28.421 28.421 29.951 26.54 30.91C24.401 32 21.601 32 16 32L16 32C10.399 32 7.599 32 5.46 30.91C3.579 29.951 2.049 28.421 1.09 26.54C0 24.401 0 21.601 0 16L0 16C0 10.399 0 7.599 1.09 5.46C2.049 3.579 3.579 2.049 5.46 1.09C7.599 0 10.399 0 16 0Z"/></clipPath>
+    <filter id="if" x="0" y="0" width="32" height="32" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#00c187" flood-opacity="0.5"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="il" x1="9" y1="8.8" x2="23.2" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#323232"/>
+    </linearGradient>
+    <radialGradient id="ir" cx="16" cy="16" r="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#323232"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#ic)">
+    <path d="M16 0L16 0C21.601 0 24.401 0 26.54 1.09C28.421 2.049 29.951 3.579 30.91 5.46C32 7.599 32 10.399 32 16L32 16C32 21.601 32 24.401 30.91 26.54C29.951 28.421 28.421 29.951 26.54 30.91C24.401 32 21.601 32 16 32L16 32C10.399 32 7.599 32 5.46 30.91C3.579 29.951 2.049 28.421 1.09 26.54C0 24.401 0 21.601 0 16L0 16C0 10.399 0 7.599 1.09 5.46C2.049 3.579 3.579 2.049 5.46 1.09C7.599 0 10.399 0 16 0Z" fill="#fbfcfb"/>
+    <path d="M6 16A10 10 0 1 0 26 16A10 10 0 1 0 6 16Z" fill="#00c187" fill-rule="evenodd" filter="url(#if)"/>
+    <path d="M6 16A10 10 0 1 0 26 16A10 10 0 1 0 6 16Z" fill="url(#il)" fill-rule="evenodd" opacity="1" style="mix-blend-mode:soft-light"/>
+    <path d="M6 16A10 10 0 1 0 26 16A10 10 0 1 0 6 16Z" fill="url(#ir)" fill-rule="evenodd" opacity="0.3" style="mix-blend-mode:soft-light"/>
+  </g>
+</svg>
