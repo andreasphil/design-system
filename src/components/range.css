@@ -86,4 +86,8 @@ input[type="range"] {
     cursor: default;
     opacity: var(--disabled-opacity);
   }
+
+  label:not(:has(.visually-hidden:first-child)) > & {
+    margin-top: 0.25rem;
+  }
 }
