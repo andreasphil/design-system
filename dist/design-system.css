@@ -312,6 +312,9 @@ a {
   --c-surface-fg: light-dark(var(--neutral-950), var(--neutral-50));
   --c-surface-variant-bg: light-dark(var(--neutral-100), var(--neutral-800));
   --c-surface-variant-fg: light-dark(var(--neutral-950), var(--neutral-50));
+  --glass-backdrop: blur(16px) saturate(160%);
+  --glass-bg: alpha(from var(--c-surface-bg) / 70%);
+  --glass-border-surface: light-dark(alpha(from var(--neutral-950) / 6%), alpha(from var(--neutral-50) / 6%));
 }
 
 article {
@@ -340,10 +343,12 @@ article {
 button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"]) {
   --internal-bg: var(--primary);
   --internal-fg: var(--on-primary);
+  --internal-border: transparent;
   --internal-hover: color-mix(in oklab, var(--primary), var(--neutral-100) 15%);
   --internal-padding: calc(.5rem + var(--border-width)) 1rem;
   background-color: var(--internal-bg);
   border-radius: var(--border-radius);
+  box-shadow: inset 0 0 0 var(--border-width) var(--internal-border);
   color: var(--internal-fg);
   font-weight: var(--font-weight-medium);
   padding: var(--internal-padding);
@@ -378,8 +383,16 @@ button, [role="button"], input:is([type="button"], [type="submit"], [type="reset
 
   &[data-variant="secondary"] {
     --internal-bg: light-dark(var(--primary-50), var(--primary-100));
+    --internal-border: light-dark(var(--primary-100), var(--primary-200));
     --internal-fg: var(--primary);
     --internal-hover: light-dark(var(--primary-100), var(--primary-200));
+  }
+
+  &[data-variant="surface"] {
+    --internal-bg: var(--c-surface-variant-bg);
+    --internal-fg: var(--c-surface-variant-fg);
+    --internal-border: var(--c-border);
+    --internal-hover: light-dark(var(--neutral-50), var(--neutral-700));
   }
 
   &[data-variant="ghost"] {
@@ -388,19 +401,13 @@ button, [role="button"], input:is([type="button"], [type="submit"], [type="reset
     --internal-hover: light-dark(var(--primary-50), var(--primary-100));
   }
 
-  &[data-variant="inverted"] {
-    --internal-bg: light-dark(var(--neutral-950), var(--neutral-50));
-    --internal-fg: light-dark(var(--neutral-50), var(--neutral-950));
-    --internal-hover: light-dark(var(--neutral-700), var(--neutral-200));
-    outline-color: var(--internal-bg);
-  }
-
   &[data-variant="haptic"] {
+    --internal-primary-700: light-dark(oklch(from var(--primary) calc(l - .05) c h), oklch(from var(--primary) calc(l - .22) c h));
     text-shadow: 0 1px 2px oklch(from var(--primary) calc(l - .075) c h);
     box-shadow: 0 1px 2px 0 light-dark(var(--primary-300), var(--primary-200)),
       0 4px 12px -4px light-dark(var(--primary-400), var(--primary-300)),
       inset 0 2px 3px oklch(from var(--primary) calc(l + .075) c h),
-      inset 0 -2px 3px oklch(from var(--primary) calc(l - .066) c h);
+      inset 0 -2px 0 var(--internal-primary-700);
   }
 
   &[data-variant="muted"] {
@@ -1083,16 +1090,34 @@ table {
     border: 0px solid var(--c-border);
     border-width: var(--border-width) 0;
     text-align: left;
+    vertical-align: top;
     padding: .6125rem .75rem;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
   }
 
   & thead th {
-    border-bottom-width: var(--border-width-large);
+    border-top-width: 0;
+    border-bottom-color: var(--c-fg-variant);
     font-weight: var(--font-weight-medium);
   }
 
+  & tr:last-child > :is(td, th) {
+    border-bottom-width: 0;
+  }
+
+  & thead tr:last-child > th {
+    border-bottom-width: var(--border-width);
+  }
+
   & tfoot :is(td, th) {
-    border-top-width: var(--border-width-large);
+    border-top-color: var(--c-fg-variant);
     font-weight: var(--font-weight-medium);
   }
 }
@@ -1101,6 +1126,7 @@ ul[role="tablist"] {
   --internal-gap: .25rem;
   background: var(--c-border-variant);
   border-radius: var(--border-radius);
+  border: var(--border-width) solid var(--c-border);
   font-weight: var(--font-weight-medium);
   gap: var(--internal-gap);
   padding: .25rem;
@@ -1188,50 +1214,6 @@ ul[role="tablist"] {
 
 [data-has-fallback] > :first-child:empty, :is([data-has-fallback="empty"], [data-has-fallback="loading"], [data-has-fallback="error"]) > :first-child {
   display: none !important;
-}
-
-:root {
-  --glass-backdrop: blur(16px) saturate(160%);
-  --glass-bg: alpha(from var(--c-surface-bg) / 70%);
-  --glass-border: light-dark(alpha(from var(--neutral-950) / 6%), alpha(from var(--neutral-950) / 36%));
-  --glass-border-surface: light-dark(alpha(from var(--neutral-950) / 6%), alpha(from var(--neutral-50) / 6%));
-  --glass-shadow: 0 1px 2px 0 var(--c-shadow), 0 4px 12px -4px var(--c-shadow),
-    inset 0 1px 3px light-dark(alpha(from var(--white) / 96%), alpha(from var(--white) / 12%)),
-    inset 0 -1px 2px light-dark(alpha(from var(--black) / 3%), alpha(from var(--white) / 6%)),
-    0 0 0 1px var(--glass-border);
-  --glass-rim: linear-gradient(135deg,
-    light-dark(var(--white), alpha(from var(--white) / 25%)),
-    transparent 30%,
-    transparent 70%,
-    light-dark(alpha(from var(--white) / 50%), alpha(from var(--white) / 25%)));
-  --glass-rim-mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0);
-}
-
-.glass-surface {
-  backdrop-filter: var(--glass-backdrop);
-  background: var(--glass-bg);
-
-  & .glass {
-    background: none;
-  }
-}
-
-.glass {
-  backdrop-filter: var(--glass-backdrop);
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  position: relative;
-
-  &:after {
-    background: var(--glass-rim);
-    border-radius: inherit;
-    content: "";
-    mask: var(--glass-rim-mask);
-    pointer-events: none;
-    padding: 1px;
-    position: absolute;
-    inset: 0;
-  }
 }
 
 .prose {
