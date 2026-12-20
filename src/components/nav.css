@@ -116,7 +116,7 @@ nav {
   header:has(&[data-fixed]) {
     backdrop-filter: var(--glass-backdrop);
     background: var(--glass-bg);
-    border-bottom: var(--border-width) solid var(--glass-border-surface);
+    border-bottom: var(--border-width) solid var(--glass-border);
     inset-inline: 0;
     position: fixed;
     top: 0;

@@ -99,7 +99,7 @@
   --glass-backdrop: blur(16px) saturate(160%);
   --glass-bg: alpha(from var(--c-surface-bg) / 70%);
 
-  --glass-border-surface: light-dark(
+  --glass-border: light-dark(
     alpha(from var(--neutral-950) / 6%),
     alpha(from var(--neutral-50) / 6%)
   );
