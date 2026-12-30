@@ -131,6 +131,10 @@
   box-shadow: var(--shadow-elevation-high);
 }
 
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
 /* Borders --------------------------------------------- */
 
 .no-rounded {
