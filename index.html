@@ -86,10 +86,10 @@
           <div class="palette__item" style="--bg: var(--primary-300)"></div>
           <div class="palette__item" style="--bg: var(--primary-400)"></div>
           <div class="palette__item" style="--bg: var(--primary-500)"></div>
-          <div class="palette__item"></div>
-          <div class="palette__item"></div>
-          <div class="palette__item"></div>
-          <div class="palette__item"></div>
+          <div class="palette__item" style="--bg: var(--primary-600)"></div>
+          <div class="palette__item" style="--bg: var(--primary-700)"></div>
+          <div class="palette__item" style="--bg: var(--primary-800)"></div>
+          <div class="palette__item" style="--bg: var(--primary-900)"></div>
           <div class="palette__item"></div>
         </div>
 
@@ -109,7 +109,7 @@
             <fieldset class="grid-auto">
               <label>
                 Lightness
-                <input type="number" name="lightness" value="63" />
+                <input type="number" name="lightness" value="69" />
               </label>
               <label>
                 Chroma
@@ -685,7 +685,16 @@
           <div class="shadow-low rounded" style="padding: 1rem">shadow-low</div>
           <div class="shadow-medium rounded" style="padding: 1rem">shadow-medium</div>
           <div class="shadow-high rounded" style="padding: 1rem">shadow-high</div>
+          <div class="shadow-glow rounded" style="padding: 1rem">shadow-glow</div>
           <div class="no-shadow rounded" style="padding: 1rem">no-shadow</div>
+        </div>
+
+        <div class="example" data-title="Glow">
+          <div class="room rounded">
+            <span class="light shadow-glow rounded-full"></span>
+            <span>Label</span>
+            <strong>Lit from one point</strong>
+          </div>
         </div>
 
         <div class="example grid-auto" data-title="Borders">
@@ -827,6 +836,33 @@
         background-color: var(--c-bg);
         color: var(--c-fg);
         border: var(--border-width) solid var(--c-border);
+      }
+
+      /* Recipe for the glow look: a dark room with a light in it */
+      .room {
+        background: radial-gradient(
+            circle at 50% 2rem,
+            var(--primary-200),
+            var(--primary-100) 30%,
+            var(--primary-50) 62%,
+            transparent
+          )
+          var(--c-bg);
+        display: grid;
+        justify-items: center;
+        padding: 2rem 1rem;
+
+        span {
+          color: var(--primary-700);
+        }
+
+        .light {
+          background: var(--primary-900);
+          border: 1.5px solid var(--primary-600);
+          height: 0.5rem;
+          margin-bottom: 1.5rem;
+          width: 8rem;
+        }
       }
 
       .icons {

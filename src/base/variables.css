@@ -51,9 +51,14 @@
     --shadow-elevation-low: 0 0 0 1px var(--c-border-variant);
   }
 
+  /* No spread or inset, so it works for both box-shadow and text-shadow */
+  --shadow-glow:
+    0 0 4px alpha(from var(--primary) / 60%), 0 0 14px alpha(from var(--primary) / 42%),
+    0 0 40px alpha(from var(--primary) / 27%);
+
   /* Theme */
   --tint: 165;
-  --primary: oklch(71% 0.165 var(--tint));
+  --primary: oklch(69% 0.18 var(--tint));
 
   /* Default color palette */
   --black: oklch(0% 0 0);
@@ -72,12 +77,17 @@
   --neutral-950: oklch(from var(--primary) 15% 0.005 h);
 
   --on-primary: var(--white);
-  --primary-50: color-mix(in oklab, var(--c-bg), var(--primary) 9%);
-  --primary-100: color-mix(in oklab, var(--c-bg), var(--primary) 18%);
-  --primary-200: color-mix(in oklab, var(--c-bg), var(--primary) 40%);
-  --primary-300: color-mix(in oklab, var(--c-bg), var(--primary) 60%);
-  --primary-400: color-mix(in oklab, var(--c-bg), var(--primary) 70%);
+  --primary-shade: light-dark(var(--c-bg), oklch(from var(--primary) 15% 0.03 h));
+  --primary-50: color-mix(in oklab, var(--primary-shade), var(--primary) 9%);
+  --primary-100: color-mix(in oklab, var(--primary-shade), var(--primary) 18%);
+  --primary-200: color-mix(in oklab, var(--primary-shade), var(--primary) 40%);
+  --primary-300: color-mix(in oklab, var(--primary-shade), var(--primary) 60%);
+  --primary-400: color-mix(in oklab, var(--primary-shade), var(--primary) 70%);
   --primary-500: var(--primary);
+  --primary-600: color-mix(in oklab, var(--c-fg), var(--primary) 75%);
+  --primary-700: color-mix(in oklab, var(--c-fg), var(--primary) 50%);
+  --primary-800: color-mix(in oklab, var(--c-fg), var(--primary) 25%);
+  --primary-900: color-mix(in oklab, var(--c-fg), var(--primary) 10%);
 
   /* Contextual colors */
   --color-scheme: light dark;
