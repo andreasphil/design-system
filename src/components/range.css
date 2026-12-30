@@ -53,11 +53,11 @@ input[type="range"] {
   }
 
   &:hover::-webkit-slider-thumb {
-    background: var(--primary-100);
+    background: var(--c-primary-bg);
   }
 
   &:hover::-moz-range-thumb {
-    background: var(--primary-100);
+    background: var(--c-primary-bg);
   }
 
   &:active::-webkit-slider-thumb {

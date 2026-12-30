@@ -43,10 +43,10 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
   }
 
   &[data-variant="secondary"] {
-    --internal-bg: light-dark(var(--primary-50), var(--primary-100));
-    --internal-border: light-dark(var(--primary-100), var(--primary-200));
+    --internal-bg: var(--c-primary-bg);
+    --internal-border: var(--c-primary-border);
     --internal-fg: var(--primary);
-    --internal-hover: light-dark(var(--primary-100), var(--primary-200));
+    --internal-hover: var(--c-primary-border);
   }
 
   &[data-variant="surface"] {
@@ -59,7 +59,7 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
   &[data-variant="ghost"] {
     --internal-bg: transparent;
     --internal-fg: var(--primary);
-    --internal-hover: light-dark(var(--primary-50), var(--primary-100));
+    --internal-hover: var(--c-primary-bg);
   }
 
   &[data-variant="haptic"] {
@@ -71,8 +71,8 @@ input:is([type="button"], [type="submit"], [type="reset"]) {
     text-shadow: 0 1px 2px oklch(from var(--primary) calc(l - 0.075) c h);
 
     box-shadow:
-      0 1px 2px 0 light-dark(var(--primary-300), var(--primary-200)),
-      0 4px 12px -4px light-dark(var(--primary-400), var(--primary-300)),
+      0 1px 2px 0 light-dark(var(--primary-300), var(--primary-800)),
+      0 4px 12px -4px light-dark(var(--primary-400), var(--primary-700)),
       inset 0 2px 3px oklch(from var(--primary) calc(l + 0.075) c h),
       inset 0 -2px 0 var(--internal-primary-700);
   }
