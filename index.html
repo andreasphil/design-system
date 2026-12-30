@@ -685,13 +685,12 @@
           <div class="shadow-low rounded" style="padding: 1rem">shadow-low</div>
           <div class="shadow-medium rounded" style="padding: 1rem">shadow-medium</div>
           <div class="shadow-high rounded" style="padding: 1rem">shadow-high</div>
-          <div class="shadow-glow rounded" style="padding: 1rem">shadow-glow</div>
           <div class="no-shadow rounded" style="padding: 1rem">no-shadow</div>
         </div>
 
         <div class="example" data-title="Glow">
           <div class="room rounded">
-            <span class="light shadow-glow rounded-full"></span>
+            <span class="light rounded-full"></span>
             <span>Label</span>
             <strong>Lit from one point</strong>
           </div>
@@ -859,6 +858,10 @@
         .light {
           background: var(--primary-900);
           border: 1.5px solid var(--primary-600);
+          box-shadow:
+            0 0 4px alpha(from var(--primary) / 60%),
+            0 0 14px alpha(from var(--primary) / 42%),
+            0 0 40px alpha(from var(--primary) / 27%);
           height: 0.5rem;
           margin-bottom: 1.5rem;
           width: 8rem;

@@ -51,11 +51,6 @@
     --shadow-elevation-low: 0 0 0 1px var(--c-border-variant);
   }
 
-  /* No spread or inset, so it works for both box-shadow and text-shadow */
-  --shadow-glow:
-    0 0 4px alpha(from var(--primary) / 60%), 0 0 14px alpha(from var(--primary) / 42%),
-    0 0 40px alpha(from var(--primary) / 27%);
-
   /* Theme */
   --tint: 165;
   --primary: oklch(69% 0.18 var(--tint));
