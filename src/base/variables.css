@@ -72,17 +72,18 @@
   --neutral-950: oklch(from var(--primary) 15% 0.005 h);
 
   --on-primary: var(--white);
-  --primary-shade: light-dark(var(--c-bg), oklch(from var(--primary) 15% 0.03 h));
-  --primary-50: color-mix(in oklab, var(--primary-shade), var(--primary) 9%);
-  --primary-100: color-mix(in oklab, var(--primary-shade), var(--primary) 18%);
-  --primary-200: color-mix(in oklab, var(--primary-shade), var(--primary) 40%);
-  --primary-300: color-mix(in oklab, var(--primary-shade), var(--primary) 60%);
-  --primary-400: color-mix(in oklab, var(--primary-shade), var(--primary) 70%);
+  --primary-shade: oklch(from var(--primary) 15% 0.03 h);
+  --primary-50: color-mix(in oklab, var(--neutral-50), var(--primary) 9%);
+  --primary-100: color-mix(in oklab, var(--neutral-50), var(--primary) 18%);
+  --primary-200: color-mix(in oklab, var(--neutral-50), var(--primary) 40%);
+  --primary-300: color-mix(in oklab, var(--neutral-50), var(--primary) 60%);
+  --primary-400: color-mix(in oklab, var(--neutral-50), var(--primary) 70%);
   --primary-500: var(--primary);
-  --primary-600: color-mix(in oklab, var(--c-fg), var(--primary) 75%);
-  --primary-700: color-mix(in oklab, var(--c-fg), var(--primary) 50%);
-  --primary-800: color-mix(in oklab, var(--c-fg), var(--primary) 25%);
-  --primary-900: color-mix(in oklab, var(--c-fg), var(--primary) 10%);
+  --primary-600: color-mix(in oklab, var(--primary-shade), var(--primary) 70%);
+  --primary-700: color-mix(in oklab, var(--primary-shade), var(--primary) 60%);
+  --primary-800: color-mix(in oklab, var(--primary-shade), var(--primary) 40%);
+  --primary-900: color-mix(in oklab, var(--primary-shade), var(--primary) 18%);
+  --primary-950: color-mix(in oklab, var(--primary-shade), var(--primary) 9%);
 
   /* Contextual colors */
   --color-scheme: light dark;
@@ -95,6 +96,9 @@
   --c-fg-variant: light-dark(var(--neutral-400), var(--neutral-500));
   --c-link: var(--c-fg);
   --c-link-hover: var(--primary);
+  --c-primary-bg: light-dark(var(--primary-50), var(--primary-900));
+  --c-primary-border: light-dark(var(--primary-100), var(--primary-800));
+  --c-primary-fg: light-dark(var(--primary-700), var(--primary-200));
   --c-surface-bg: light-dark(var(--white), var(--neutral-900));
   --c-surface-fg: light-dark(var(--neutral-950), var(--neutral-50));
   --c-surface-variant-bg: light-dark(var(--neutral-100), var(--neutral-800));

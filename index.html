@@ -90,7 +90,7 @@
           <div class="palette__item" style="--bg: var(--primary-700)"></div>
           <div class="palette__item" style="--bg: var(--primary-800)"></div>
           <div class="palette__item" style="--bg: var(--primary-900)"></div>
-          <div class="palette__item"></div>
+          <div class="palette__item" style="--bg: var(--primary-950)"></div>
         </div>
 
         <div class="example" data-title="Colors">
@@ -837,13 +837,15 @@
         border: var(--border-width) solid var(--c-border);
       }
 
-      /* Recipe for the glow look: a dark room with a light in it */
+      /* Recipe for the glow look: a room that's always dark, with a light in it */
       .room {
+        color-scheme: dark;
+        color: var(--c-fg);
         background: radial-gradient(
             circle at 50% 2rem,
-            var(--primary-200),
-            var(--primary-100) 30%,
-            var(--primary-50) 62%,
+            var(--primary-800),
+            var(--primary-900) 30%,
+            var(--primary-950) 62%,
             transparent
           )
           var(--c-bg);
@@ -852,12 +854,12 @@
         padding: 2rem 1rem;
 
         span {
-          color: var(--primary-700);
+          color: var(--c-primary-fg);
         }
 
         .light {
-          background: var(--primary-900);
-          border: 1.5px solid var(--primary-600);
+          background: var(--primary-50);
+          border: 1.5px solid var(--primary-400);
           box-shadow:
             0 0 4px alpha(from var(--primary) / 60%),
             0 0 14px alpha(from var(--primary) / 42%),

@@ -23,7 +23,7 @@ body {
 }
 
 ::selection {
-  background: var(--primary-200);
+  background: light-dark(var(--primary-200), var(--primary-800));
 }
 
 button,
