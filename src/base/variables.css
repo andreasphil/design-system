@@ -43,13 +43,11 @@
   --transition: var(--transition-duration) var(--transition-timing);
 
   /* Shadows */
-  --shadow-elevation-low: 0 1px 2px 0 var(--c-shadow);
+  --shadow-elevation-low:
+    0 1px 2px 0 light-dark(var(--c-shadow), transparent),
+    0 0 0 1px light-dark(transparent, var(--c-border-variant));
   --shadow-elevation-medium: var(--shadow-elevation-low), 0 3px 12px -3px var(--c-shadow);
   --shadow-elevation-high: var(--shadow-elevation-low), 0 5px 24px -5px var(--c-shadow);
-
-  @media (prefers-color-scheme: dark) {
-    --shadow-elevation-low: 0 0 0 1px var(--c-border-variant);
-  }
 
   /* Theme */
   --tint: 165;
