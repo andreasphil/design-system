@@ -21,7 +21,7 @@ body {
 }
 
 ::selection {
-  background: var(--primary-200);
+  background: light-dark(var(--primary-200), var(--primary-800));
 }
 
 button, input, textarea, select {
@@ -268,16 +268,12 @@ a {
   --transition-duration-quick: .1s;
   --transition-timing: ease;
   --transition: var(--transition-duration) var(--transition-timing);
-  --shadow-elevation-low: 0 1px 2px 0 var(--c-shadow);
+  --shadow-elevation-low: 0 1px 2px 0 light-dark(var(--c-shadow), transparent),
+    0 0 0 1px light-dark(transparent, var(--c-border-variant));
   --shadow-elevation-medium: var(--shadow-elevation-low), 0 3px 12px -3px var(--c-shadow);
   --shadow-elevation-high: var(--shadow-elevation-low), 0 5px 24px -5px var(--c-shadow);
-
-  @media (prefers-color-scheme: dark) {
-    --shadow-elevation-low: 0 0 0 1px var(--c-border-variant);
-  }
-
   --tint: 165;
-  --primary: oklch(71% .165 var(--tint));
+  --primary: oklch(69% .18 var(--tint));
   --black: oklch(0% 0 0);
   --white: oklch(100% 0 0);
   --neutral-50: oklch(from var(--primary) 99% .001 h);
@@ -292,12 +288,17 @@ a {
   --neutral-900: oklch(from var(--primary) 17% .012 h);
   --neutral-950: oklch(from var(--primary) 15% .005 h);
   --on-primary: var(--white);
-  --primary-50: color-mix(in oklab, var(--c-bg), var(--primary) 9%);
-  --primary-100: color-mix(in oklab, var(--c-bg), var(--primary) 18%);
-  --primary-200: color-mix(in oklab, var(--c-bg), var(--primary) 40%);
-  --primary-300: color-mix(in oklab, var(--c-bg), var(--primary) 60%);
-  --primary-400: color-mix(in oklab, var(--c-bg), var(--primary) 70%);
+  --primary-50: color-mix(in oklab, var(--neutral-50), var(--primary) 9%);
+  --primary-100: color-mix(in oklab, var(--neutral-50), var(--primary) 18%);
+  --primary-200: color-mix(in oklab, var(--neutral-50), var(--primary) 40%);
+  --primary-300: color-mix(in oklab, var(--neutral-50), var(--primary) 60%);
+  --primary-400: color-mix(in oklab, var(--neutral-50), var(--primary) 70%);
   --primary-500: var(--primary);
+  --primary-600: color-mix(in oklab, var(--primary-950), var(--primary) 67%);
+  --primary-700: color-mix(in oklab, var(--primary-950), var(--primary) 56%);
+  --primary-800: color-mix(in oklab, var(--primary-950), var(--primary) 34%);
+  --primary-900: color-mix(in oklab, var(--primary-950), var(--primary) 10%);
+  --primary-950: oklch(from var(--primary) 20% .044 h);
   --color-scheme: light dark;
   --c-border: light-dark(var(--neutral-200), var(--neutral-700));
   --c-border-variant: light-dark(var(--neutral-100), var(--neutral-800));
@@ -308,6 +309,9 @@ a {
   --c-fg-variant: light-dark(var(--neutral-400), var(--neutral-500));
   --c-link: var(--c-fg);
   --c-link-hover: var(--primary);
+  --c-primary-bg: light-dark(var(--primary-50), var(--primary-900));
+  --c-primary-border: light-dark(var(--primary-100), var(--primary-800));
+  --c-primary-fg: light-dark(var(--primary-700), var(--primary-200));
   --c-surface-bg: light-dark(var(--white), var(--neutral-900));
   --c-surface-fg: light-dark(var(--neutral-950), var(--neutral-50));
   --c-surface-variant-bg: light-dark(var(--neutral-100), var(--neutral-800));
@@ -382,10 +386,10 @@ button, [role="button"], input:is([type="button"], [type="submit"], [type="reset
   }
 
   &[data-variant="secondary"] {
-    --internal-bg: light-dark(var(--primary-50), var(--primary-100));
-    --internal-border: light-dark(var(--primary-100), var(--primary-200));
+    --internal-bg: var(--c-primary-bg);
+    --internal-border: var(--c-primary-border);
     --internal-fg: var(--primary);
-    --internal-hover: light-dark(var(--primary-100), var(--primary-200));
+    --internal-hover: var(--c-primary-border);
   }
 
   &[data-variant="surface"] {
@@ -398,14 +402,14 @@ button, [role="button"], input:is([type="button"], [type="submit"], [type="reset
   &[data-variant="ghost"] {
     --internal-bg: transparent;
     --internal-fg: var(--primary);
-    --internal-hover: light-dark(var(--primary-50), var(--primary-100));
+    --internal-hover: var(--c-primary-bg);
   }
 
   &[data-variant="haptic"] {
     --internal-primary-700: light-dark(oklch(from var(--primary) calc(l - .05) c h), oklch(from var(--primary) calc(l - .22) c h));
     text-shadow: 0 1px 2px oklch(from var(--primary) calc(l - .075) c h);
-    box-shadow: 0 1px 2px 0 light-dark(var(--primary-300), var(--primary-200)),
-      0 4px 12px -4px light-dark(var(--primary-400), var(--primary-300)),
+    box-shadow: 0 1px 2px 0 light-dark(var(--primary-300), var(--primary-800)),
+      0 4px 12px -4px light-dark(var(--primary-400), var(--primary-700)),
       inset 0 2px 3px oklch(from var(--primary) calc(l + .075) c h),
       inset 0 -2px 0 var(--internal-primary-700);
   }
@@ -1105,11 +1109,11 @@ input[type="range"] {
   }
 
   &:hover::-webkit-slider-thumb {
-    background: var(--primary-100);
+    background: var(--c-primary-bg);
   }
 
   &:hover::-moz-range-thumb {
-    background: var(--primary-100);
+    background: var(--c-primary-bg);
   }
 
   &:active::-webkit-slider-thumb {
