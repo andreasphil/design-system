@@ -43,6 +43,7 @@
 
 /* Hide content element when empty or a different state is set. */
 [data-has-fallback] > :first-child:empty,
-:is([data-has-fallback="empty"], [data-has-fallback="loading"], [data-has-fallback="error"]) > :first-child {
+:is([data-has-fallback="empty"], [data-has-fallback="loading"], [data-has-fallback="error"])
+  > :first-child {
   display: none !important;
 }
